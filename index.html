@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141417" />
+  <title>Keystroke.dev — Learn Touch Typing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER / LIVE HUD -->
+    <header class="hud">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div class="brand-text">
+          <h1>Keyboard&nbsp;Master</h1>
+          <p>Touch-typing trainer</p>
+        </div>
+      </div>
+
+      <div class="level-block">
+        <div class="level-name" id="levelName">Home Row Foundations</div>
+        <div class="level-sub" id="levelSub">ASDF JKL;</div>
+        <div class="progress">
+          <div class="progress-fill" id="progFill"></div>
+        </div>
+        <div class="progress-text" id="progText">0%</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Score</span><span class="stat-val" id="hudScore">0</span></div>
+        <div class="stat"><span class="stat-label">Combo</span><span class="stat-val amber" id="hudCombo">x1</span></div>
+        <div class="stat"><span class="stat-label">WPM</span><span class="stat-val" id="hudWpm">0</span></div>
+        <div class="stat"><span class="stat-label">Accuracy</span><span class="stat-val" id="hudAcc">100%</span></div>
+      </div>
+    </header>
+
+    <!-- MAIN PLAY AREA -->
+    <main class="play">
+      <div class="text-display" id="textDisplay" aria-live="off"></div>
+
+      <div class="controls">
+        <button class="ctl" id="btnNoLook" aria-pressed="false">No-Look Mode</button>
+        <button class="ctl" id="btnMute" aria-pressed="false">Sound: On</button>
+        <button class="ctl" id="btnRestart">Restart</button>
+        <button class="ctl" id="btnLevels">Levels</button>
+      </div>
+      <p class="hint" id="hint">Type the highlighted key. The amber key is your next target — its colour shows the finger to use.</p>
+    </main>
+
+    <!-- ON-SCREEN KEYBOARD -->
+    <footer class="keyboard-wrap">
+      <div class="keyboard" id="keyboard"></div>
+    </footer>
+  </div>
+
+  <!-- START / LEVEL SELECT OVERLAY -->
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <div class="card-glow"></div>
+      <h2>Keyboard&nbsp;Master</h2>
+      <p class="card-tag">Build real no-look touch-typing muscle memory.</p>
+      <ul class="how">
+        <li><b>Target</b> — the amber-lit key is your next press.</li>
+        <li><b>Fingers</b> — every key is tinted by the finger that owns it.</li>
+        <li><b>No-Look</b> — blur the legends and trust your fingers.</li>
+        <li><b>Score</b> — chain correct keys to grow your combo multiplier.</li>
+      </ul>
+      <div class="level-chips" id="levelChips"></div>
+      <button class="big-btn" id="btnStart">Start Level 1</button>
+    </div>
+  </div>
+
+  <!-- END-OF-LEVEL SUMMARY -->
+  <div class="overlay hidden" id="summary">
+    <div class="card">
+      <div class="card-glow"></div>
+      <h2 id="sumTitle">Level Complete</h2>
+      <div class="summary-grid">
+        <div class="sum-box"><span class="sum-label">WPM</span><span class="sum-val" id="sumWpm">0</span></div>
+        <div class="sum-box"><span class="sum-label">Accuracy</span><span class="sum-val" id="sumAcc">0%</span></div>
+        <div class="sum-box"><span class="sum-label">Score</span><span class="sum-val" id="sumScore">0</span></div>
+        <div class="sum-box"><span class="sum-label">Errors</span><span class="sum-val" id="sumErrors">0</span></div>
+      </div>
+      <div class="problem">
+        <div class="problem-title">Top 3 problem keys</div>
+        <div class="problem-keys" id="sumKeys"></div>
+      </div>
+      <div class="summary-actions">
+        <button class="big-btn ghost" id="btnRetry">Retry</button>
+        <button class="big-btn" id="btnNext">Advance →</button>
+      </div>
+      <button class="link-btn" id="btnLevels2">Back to level select</button>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
